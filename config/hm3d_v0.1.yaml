@@ -1,0 +1,164 @@
+task: ObjectNav
+agent_cls: SceneTopoMemoryCleanRecovery3SPLTuneNavAgent
+env_cls: SceneTopoMemoryCleanRecovery3SPLTuneEnv
+
+agent_cfg:
+  navigability_mode: 'depth_sensor'
+  context_history: 0
+  explore_bias: 4
+  max_action_dist: 1.7
+  min_action_dist: 0.5
+  clip_frac: 0.66
+  stopping_action_dist: 1.5
+  default_action: 0.2
+  spacing_ratio: 360
+  num_theta: 60
+  image_edge_threshold: 0.04
+  turn_around_cooldown: 3
+  navigability_height_threshold: 0.2
+  map_scale: 100
+
+  topo_memory_enabled: true
+  topo_memory_dir: './outputs/topo_memory_homo_hm3dv1_homeo_prompt_wo_guard_v1'
+  topo_memory_shared_scene_id: 'hm3dv1_all_scenes'
+  topo_memory_homeomorphic_prior_enabled: true
+  topo_memory_homeomorphic_prior_weight: 0.04
+  topo_memory_homeomorphic_disconnected_penalty: 0.00
+  topo_memory_homeomorphic_max_path_len: 8
+  topo_memory_homeomorphic_efficiency_prior_enabled: true
+  topo_memory_homeomorphic_efficiency_min_localization_confidence: 0.75
+  topo_memory_homeomorphic_efficiency_min_path_confidence: 0.65
+  topo_memory_homeomorphic_efficiency_max_skeleton_len: 4
+  topo_memory_homeomorphic_efficiency_length_tau: 2.0
+  topo_memory_homeomorphic_efficiency_require_success: true
+  topo_memory_homeomorphic_graph_skeleton_enabled: true
+  topo_memory_homeomorphic_next_hop_gate_mode: off
+  topo_memory_homeomorphic_next_hop_bonus: 0.16
+  topo_memory_homeomorphic_next_hop_miss_penalty: 0.08
+  topo_memory_scope_topology_by_physical_scene: false
+  topo_memory_cross_scene_templates_enabled: false
+  topo_memory_cross_scene_template_only: false
+  topo_memory_cross_scene_template_window: 3
+  topo_memory_cross_scene_template_min_alignment: 0.76
+  topo_memory_perception_enabled: true
+  topo_memory_perception_period: 4
+  topo_memory_prompt_context_enabled: true
+  topo_memory_homeomorphic_prompt_context_enabled: true
+  topo_memory_homeomorphic_prompt_min_score: 0.20
+  topo_memory_action_bias_enabled: false
+  topo_memory_weak_guidance_enabled: false
+  topo_memory_rescue_revisit_radius: 1.5
+  topo_memory_rescue_min_confidence: 0.78
+  topo_memory_rescue_score_margin: 0.15
+  topo_memory_bias_mode: deterministic
+  topo_memory_localization_threshold: 0.60
+  topo_memory_tentative_threshold: 0.45
+  topo_memory_create_room_threshold: 0.70
+  topo_memory_create_room_min_observations: 2
+  topo_memory_instance_ambiguity_margin: 0.08
+  topo_memory_allow_duplicate_room_names: true
+  topo_memory_new_instance_threshold: 0.55
+  topo_memory_bias_confidence_threshold: 0.68
+  topo_memory_reset: false
+  topo_memory_save_every_episode: true
+  topo_memory_max_observations_per_room: 20
+  topo_memory_max_viewpoints_per_object: 10
+
+  recovery_early_stop_veto_enabled: false
+  recovery_early_stop_max_step: 8
+  recovery_late_loop_enabled: false
+  recovery_late_loop_min_step: 20
+  recovery_loop_window: 8
+  recovery_revisit_radius: 1.5
+  recovery_loop_close_threshold: 3
+  recovery_bucket_streak_trigger: 4
+  recovery_late_loop_min_gap: 0.20
+  recovery_repeated_bucket_penalty: 0.18
+  recovery_preserve_memory_confidence: 1.10
+
+  recovery3_enabled: false
+  recovery3_gain_aware_enabled: true
+  recovery3_reroute_margin: 0.30
+  recovery3_high_spl_protection_enabled: true
+  recovery3_protect_target_visible: true
+  recovery3_protect_target_candidate: true
+  recovery3_protect_memory_confidence: 1.20
+  recovery3_protect_high_explorable_threshold: 4
+  recovery3_early_stop_veto_enabled: true
+  recovery3_early_stop_max_step: 5
+  recovery3_early_stop_min_goal_distance: 1.0
+  recovery3_goal_visible_reachability_enabled: false
+  recovery3_non_navigable_filter_enabled: false
+  recovery3_closed_door_hard_reject: false
+  recovery3_wall_hard_reject: false
+  recovery3_dead_end_hard_reject: false
+  recovery3_late_loop_enabled: false
+  recovery3_severe_stuck_veto_enabled: false
+  recovery3_severe_stuck_min_step: 18
+  recovery3_late_loop_min_step: 24
+  recovery3_loop_window: 6
+  recovery3_revisit_radius: 1.5
+  recovery3_loop_close_threshold: 2
+  recovery3_bucket_streak_trigger: 3
+  recovery3_repeated_bucket_penalty: 0.25
+  recovery3_preserve_memory_confidence: 1.20
+  recovery3_preserve_goal_visible: true
+  recovery3_preserve_target_candidate: true
+  recovery3_preserve_high_explorable_candidate: true
+  recovery3_preserve_high_explorable_threshold: 5
+  recovery3_prefer_unvisited_direction: true
+  recovery3_prefer_open_doorway: true
+  recovery3_prefer_corridor_exit: true
+  recovery3_avoid_recent_buckets: true
+  recovery3_turnaround_if_all_bad: true
+  recovery3_log_decision: true
+
+  recovery3_spl_tune: false
+  recovery3_min_no_progress_steps: 999
+  recovery3_min_revisit_count: 999
+  recovery3_detect_oscillation: false
+  recovery3_cooldown_steps: 8
+  recovery3_max_consecutive_modifications: 1
+  recovery3_disable_when_target_visible: true
+  recovery3_disable_near_stop: true
+  recovery3_efficiency_weight: 0.00
+  recovery3_revisit_penalty: 0.6
+  recovery3_backtrack_penalty: 0.8
+  recovery3_oscillation_penalty: 0.7
+  recovery3_novelty_bonus: 0.3
+  recovery3_min_score_margin: 0.75
+  recovery3_protect_stop: false
+  recovery3_protect_high_conf_action: false
+  recovery3_high_conf_margin: 0.40
+  recovery3_late_stage_guard: true
+  recovery3_late_stage_ratio: 0.65
+
+  vlm_cfg:
+    model_cls: QwenVLM
+    model_kwargs:
+      model: qwen3-vl-plus
+  panoramic_padding: False
+
+sim_cfg:
+  agent_height: 0.88
+  agent_radius: 0.18
+  allow_slide: true
+  use_goal_image_agent: false
+  sensor_cfg:
+    height: 0.88
+    pitch: -0.25
+    fov: 79
+    img_height: 480
+    img_width: 640
+
+env_cfg:
+  num_episodes: 1
+  max_steps: 40
+  log_freq: 1
+  split: val
+  success_threshold: 1.0
+  instances: 20
+  instance: 0
+  parallel: false
+  name: tongpi-hm3dv1-homeo-prompt-wo-guard-v1
+  port: 5000

@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Secrets & environment
+.env
+*.key
+*.pem
+
+# Outputs, logs, snapshots & datasets
+logs/
+outputs/
+data/
+pids/
+wandb/
+*.pkl
+*.log
+*.lock
+*.tar.gz
+*.zip
+*.bak*
+/results/
+/topo_memory/
+.env.*
+!.env.example
+.venv/
+*.jsonl
+*.mp4
+.DS_Store
